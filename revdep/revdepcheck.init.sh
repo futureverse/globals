@@ -19,7 +19,7 @@ EOF
 
 
 ## Should second-generation reverse depdendencies be checked?
-grandchildren=true
+grandchildren=false
 
 ## ---------------------------------------------------------------------
 ## Phase 1
