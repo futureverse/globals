@@ -1,6 +1,10 @@
 # Version (development version)
 
- * ...
+## New Features
+
+ * `Globals` and `DotDotDotList` objects now have attribute
+   `package = "globals"` set on their `class` attribute, following the
+   same convention as S4 classes (`methods::packageSlot(class(x))`).
 
 
 # Version 0.20.0 [2026-10-11]

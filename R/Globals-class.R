@@ -48,7 +48,7 @@ Globals <- function(object = list(), ...) {
     length(names(where)) == length(names(object))
   )
 
-  structure(object, class = c("Globals", class(object)))
+  structure(object, class = structure(c("Globals", class(object)), package = "globals"))
 }
 
 #' @export

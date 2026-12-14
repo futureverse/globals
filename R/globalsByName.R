@@ -99,7 +99,7 @@ globalsByName <- function(names, envir = parent.frame(), mustExist = TRUE,
         ddd <- NA
       }
 
-      class(ddd) <- c("DotDotDotList", class(ddd))
+      class(ddd) <- structure(c("DotDotDotList", class(ddd)), package = "globals")
       globals[[kk]] <- ddd
     }
   }
@@ -116,7 +116,7 @@ globalsByName <- function(names, envir = parent.frame(), mustExist = TRUE,
   )
 
   attr(globals, "where") <- where
-  class(globals) <- c("Globals", class(globals))
+  class(globals) <- structure(c("Globals", class(globals)), package = "globals")
 
   if (debug) {
     mdebug("Globals collected:")
