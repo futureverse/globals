@@ -14,12 +14,12 @@ Source:
 [`DESCRIPTION`](https://github.com/futureverse/globals/blob/HEAD/DESCRIPTION)
 
 Bengtsson H (2026). *globals: Identify Global Objects in R Expressions*.
-R package version 0.20.0-9000, <https://globals.futureverse.org>.
+R package version 0.20.0-9001, <https://globals.futureverse.org>.
 
 @Manual{,\
   title = {globals: Identify Global Objects in R Expressions},\
   author = {Henrik Bengtsson},\
   year = {2026},\
-  note = {R package version 0.20.0-9000},\
+  note = {R package version 0.20.0-9001},\
   url = {https://globals.futureverse.org},\
 }

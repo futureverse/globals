@@ -54,16 +54,18 @@ str(globals)
 #> List of 1
 #>  $ x: num 42
 #>  - attr(*, "where")=List of 1
-#>   ..$ x:<environment: 0x60869130df58> 
+#>   ..$ x:<environment: 0x5eb032f9d728> 
 #>  - attr(*, "class")= chr [1:2] "Globals" "list"
+#>   ..- attr(*, "package")= chr "globals"
 
 globals <- f(3.14)
 str(globals)
 #> List of 1
 #>  $ x: num 3.14
 #>  - attr(*, "where")=List of 1
-#>   ..$ x:<environment: 0x6086914d2290> 
+#>   ..$ x:<environment: 0x5eb033164448> 
 #>  - attr(*, "class")= chr [1:2] "Globals" "list"
+#>   ..- attr(*, "package")= chr "globals"
 
 
 g <- function(x = 42, ...) {
@@ -75,18 +77,22 @@ str(globals)
 #> List of 1
 #>  $ ...: list()
 #>   ..- attr(*, "class")= chr [1:2] "DotDotDotList" "list"
+#>   .. ..- attr(*, "package")= chr "globals"
 #>  - attr(*, "where")=List of 1
-#>   ..$ ...:<environment: 0x60869162cc80> 
+#>   ..$ ...:<environment: 0x5eb0332f6d20> 
 #>  - attr(*, "class")= chr [1:2] "Globals" "list"
+#>   ..- attr(*, "package")= chr "globals"
 
 globals <- g(3.14)
 str(globals)
 #> List of 1
 #>  $ ...: list()
 #>   ..- attr(*, "class")= chr [1:2] "DotDotDotList" "list"
+#>   .. ..- attr(*, "package")= chr "globals"
 #>  - attr(*, "where")=List of 1
-#>   ..$ ...:<environment: 0x60869175f638> 
+#>   ..$ ...:<environment: 0x5eb03352aad8> 
 #>  - attr(*, "class")= chr [1:2] "Globals" "list"
+#>   ..- attr(*, "package")= chr "globals"
 
 globals <- g(3.14, 1L, b = 2L, c = 3L)
 str(globals)
@@ -96,9 +102,11 @@ str(globals)
 #>   ..$ b: int 2
 #>   ..$ c: int 3
 #>   ..- attr(*, "class")= chr [1:2] "DotDotDotList" "list"
+#>   .. ..- attr(*, "package")= chr "globals"
 #>  - attr(*, "where")=List of 1
-#>   ..$ ...:<environment: 0x6086918e47c8> 
+#>   ..$ ...:<environment: 0x5eb03377a178> 
 #>  - attr(*, "class")= chr [1:2] "Globals" "list"
+#>   ..- attr(*, "package")= chr "globals"
 
 
 h <- function(x = 42, ...) {
@@ -111,18 +119,22 @@ str(globals)
 #>  $ ..2:List of 1
 #>   ..$ : num 2
 #>   ..- attr(*, "class")= chr [1:2] "DotDotDotList" "list"
+#>   .. ..- attr(*, "package")= chr "globals"
 #>  - attr(*, "where")=List of 1
-#>   ..$ ..2:<environment: 0x608691c264d0> 
+#>   ..$ ..2:<environment: 0x5eb033ce8190> 
 #>  - attr(*, "class")= chr [1:2] "Globals" "list"
+#>   ..- attr(*, "package")= chr "globals"
 
 globals <- g(3.14)
 str(globals)
 #> List of 1
 #>  $ ...: list()
 #>   ..- attr(*, "class")= chr [1:2] "DotDotDotList" "list"
+#>   .. ..- attr(*, "package")= chr "globals"
 #>  - attr(*, "where")=List of 1
-#>   ..$ ...:<environment: 0x608691e731c8> 
+#>   ..$ ...:<environment: 0x5eb0342c7708> 
 #>  - attr(*, "class")= chr [1:2] "Globals" "list"
+#>   ..- attr(*, "package")= chr "globals"
 
 globals <- g(3.14, 1L, b = 2L, c = 3L)
 str(globals)
@@ -132,7 +144,9 @@ str(globals)
 #>   ..$ b: int 2
 #>   ..$ c: int 3
 #>   ..- attr(*, "class")= chr [1:2] "DotDotDotList" "list"
+#>   .. ..- attr(*, "package")= chr "globals"
 #>  - attr(*, "where")=List of 1
-#>   ..$ ...:<environment: 0x6086922a6000> 
+#>   ..$ ...:<environment: 0x5eb0344ed020> 
 #>  - attr(*, "class")= chr [1:2] "Globals" "list"
+#>   ..- attr(*, "package")= chr "globals"
 ```
