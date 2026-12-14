@@ -49,13 +49,24 @@ packagesOf.Globals <- function(globals, ...) {
 
     ## S4 (and optionally S3) objects record the package defining the
     ## class in the 'package' attribute of the 'class' attribute.
+    ## S7 objects inherit from "S7_object" and encode the defining
+    ## package(s) as "<pkg>::<Class>" prefixes in their class vector.
     if (is.object(obj)) {
-      class_pkg <- attr(oldClass(obj), "package", exact = TRUE)
+      cls <- oldClass(obj)
+      class_pkg <- attr(cls, "package", exact = TRUE)
       if (is.character(class_pkg)) {
         class_pkg <- class_pkg[!is.na(class_pkg) & nzchar(class_pkg)]
         if (length(class_pkg) > 0L) {
           extra_pkgs <- c(extra_pkgs, class_pkg)
         }
+      }
+      if (inherits(obj, "S7_object")) {
+        s7_pkgs <- grep("::", cls, fixed = TRUE, value = TRUE)
+        if (length(s7_pkgs) > 0L) {
+          s7_pkgs <- sub("::.*$", "", s7_pkgs)
+          s7_pkgs <- s7_pkgs[nzchar(s7_pkgs)]
+        }
+        extra_pkgs <- c(extra_pkgs, "S7", s7_pkgs)
       }
     }
   }

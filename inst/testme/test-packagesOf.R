@@ -50,4 +50,24 @@ pkgs <- packagesOf(as.Globals(list(g = g)))
 print(pkgs)
 stopifnot("globals" %in% pkgs)
 
+message("- packagesOf() identifies package(s) of an S7 object ...")
+
+## Emulate an S7 object (to avoid depending on the S7 package)
+obj <- structure(list(x = 1), class = c("utils::GlobalsTestS7", "S7_object"))
+pkgs <- packagesOf(as.Globals(list(obj = obj)))
+print(pkgs)
+stopifnot("utils" %in% pkgs)
+
+## Multi-package S7 inheritance
+obj <- structure(list(x = 1), class = c("stats::ChildS7", "utils::ParentS7", "S7_object"))
+pkgs <- packagesOf(as.Globals(list(obj = obj)))
+print(pkgs)
+stopifnot(all(c("stats", "utils") %in% pkgs))
+
+## S7 object defined outside a package (no '::' prefix)
+obj <- structure(list(x = 1), class = c("LocalS7", "S7_object"))
+pkgs <- packagesOf(as.Globals(list(obj = obj)))
+print(pkgs)
+stopifnot(!any(c("utils", "stats") %in% pkgs))
+
 message("*** packagesOf() ... DONE")

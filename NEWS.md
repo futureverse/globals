@@ -2,6 +2,10 @@
 
 ## New Features
 
+ * `packagesOf()` now also identifies the package(s) of S7 objects
+   (via `"S7_object"` and `"<pkg>::<Class>"` entries in their class
+   vector).
+
  * `packagesOf()` now also identifies the package of S3 objects that
    record their package in the `package` attribute of their `class`
    attribute (`attr(class(x), "package")`), matching how S4 objects
