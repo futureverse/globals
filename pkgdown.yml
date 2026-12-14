@@ -1,8 +1,8 @@
-pandoc: 3.8.3
+pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles: {}
-last_built: 2026-12-14T00:59Z
+last_built: 2026-12-14T01:08Z
 urls:
   reference: https://globals.futureverse.org/reference
   article: https://globals.futureverse.org/articles
