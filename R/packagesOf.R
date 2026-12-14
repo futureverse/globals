@@ -47,12 +47,15 @@ packagesOf.Globals <- function(globals, ...) {
 
     pkgs[kk] <- pkg
 
-    ## S4 object record the package defining the class in the
-    ## 'package' attribute of the 'class' attribute.
-    if (isS4(obj)) {
-      class_pkg <- attr(class(obj), "package", exact = TRUE)
-      if (!is.null(class_pkg) && nzchar(class_pkg)) {
-        extra_pkgs <- c(extra_pkgs, class_pkg)
+    ## S4 (and optionally S3) objects record the package defining the
+    ## class in the 'package' attribute of the 'class' attribute.
+    if (is.object(obj)) {
+      class_pkg <- attr(oldClass(obj), "package", exact = TRUE)
+      if (is.character(class_pkg)) {
+        class_pkg <- class_pkg[!is.na(class_pkg) & nzchar(class_pkg)]
+        if (length(class_pkg) > 0L) {
+          extra_pkgs <- c(extra_pkgs, class_pkg)
+        }
       }
     }
   }
