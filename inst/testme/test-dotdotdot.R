@@ -209,6 +209,16 @@ print(globals)
 } # aux()
 
 aux(x = 3:4, y = 1, z = 42L, 3.14, exprs = exprs)
+local({
+  f <- function(...) globalsByName("...")
+  g <- f(a = 1, b = 2)
+  stopifnot(
+    inherits(g, "Globals"),
+    identical(attr(class(g), "package", exact = TRUE), "globals"),
+    inherits(g[["..."]], "DotDotDotList"),
+    identical(attr(class(g[["..."]]), "package", exact = TRUE), "globals")
+  )
+})
 message("*** function(x, ...) globalsOf() ... DONE")
 
 

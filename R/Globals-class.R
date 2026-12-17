@@ -20,7 +20,11 @@
 #' The \code{\link{globalsOf}()} function identifies globals
 #' from an R expression and returns a Globals object.
 #'
-#' @aliases as.Globals as.Globals.Globals as.Globals.list [.Globals names
+#' @aliases as.Globals
+#' @aliases as.Globals.Globals
+#' @aliases as.Globals.list
+#' @aliases [.Globals
+#' @aliases names
 #' @export
 Globals <- function(object = list(), ...) {
   if (!is.list(object)) {
@@ -48,7 +52,7 @@ Globals <- function(object = list(), ...) {
     length(names(where)) == length(names(object))
   )
 
-  structure(object, class = c("Globals", class(object)))
+  structure(object, class = structure(c("Globals", class(object)), package = "globals"))
 }
 
 #' @export

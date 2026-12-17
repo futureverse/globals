@@ -1,5 +1,5 @@
 Package: globals
-Version: 0.20.0
+Version: 0.21.0
 Depends:
     R (>= 3.1.2)
 Imports:
@@ -25,4 +25,4 @@ Encoding: UTF-8
 URL: https://globals.futureverse.org, https://github.com/futureverse/globals
 BugReports: https://github.com/futureverse/globals/issues
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2

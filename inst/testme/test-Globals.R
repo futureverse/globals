@@ -10,7 +10,8 @@ assert_attributes <- function(globals) {
     ## 'where' and 'class' should be the last two (reproducibility)
     names[length(names) - 1L] == "where",
     names[length(names)     ] == "class",
-    inherits(globals, "Globals")
+    inherits(globals, "Globals"),
+    identical(attr(class(globals), "package", exact = TRUE), "globals")
   )
   invisible(TRUE)
 }

@@ -1,3 +1,21 @@
+# Version 0.21.0 [2026-12-16]
+
+## New Features
+
+ * `packagesOf()` now also identifies the package(s) of S7 objects
+   (via `"S7_object"` and `"<pkg>::<Class>"` entries in their class
+   vector).
+
+ * `packagesOf()` now also identifies the package of S3 objects that
+   record their package in the `package` attribute of their `class`
+   attribute (`attr(class(x), "package")`), matching how S4 objects
+   are already handled.
+
+ * `Globals` and `DotDotDotList` objects now have attribute
+   `package = "globals"` set on their `class` attribute, following the
+   same convention as S4 classes (`methods::packageSlot(class(x))`).
+
+
 # Version 0.20.0 [2026-10-11]
 
 ## Significant Changes

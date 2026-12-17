@@ -19,7 +19,7 @@ EOF
 
 
 ## Should second-generation reverse depdendencies be checked?
-grandchildren=true
+grandchildren=false
 
 ## ---------------------------------------------------------------------
 ## Phase 1
@@ -66,7 +66,7 @@ ${grandchildren} && pkgs+=(
 [ ${#pkgs[@]} -gt 0 ] && revdep/run.R --rm "${pkgs[@]}"
 
 ## Drop packages no longer on CRAN (2026-10-10)
-pkgs=(fmeffects)
+pkgs=()
 ${grandchildren} && pkgs+=(
 )
 [ ${#pkgs[@]} -gt 0 ] && revdep/run.R --rm "${pkgs[@]}"
@@ -122,5 +122,5 @@ fi
 ## Sequential
 if [ ${#pkgs_seq[@]} -gt 0 ]; then
     revdep/run.R --add "${pkgs_seq[@]}"
-    NSLOTS=1 revdep/run.R
+    R_REVDEPCHECK_NUM_WORKERS=1 NSLOTS=1 revdep/run.R
 fi
