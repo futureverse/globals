@@ -136,10 +136,13 @@ globalsOf <- function(expr, envir = parent.frame(), ...,
   if (debug) mdebugf("preliminary globals (by value): [%d] %s",
                      length(globals), hpaste(sQuote(names(globals))))
 
-  ## If a function, drop any globals that are part of any of the functions
+  is_formula <- function(x) is.call(x) && inherits(x, "formula")
+
+  ## If a function or formula, drop any globals that are part of any of its
   ## local environments, e.g. 'a' in f <- local({ a <- 1; function() a })
-  if (!locals && is.function(expr) && length(globals) > 0) {
-    env <- environment(expr) ## the environment of the function
+  ## or 'constant' in f <- local({ constant <- 1; y ~ x + constant })
+  if (!locals && (is.function(expr) || is_formula(expr)) && length(globals) > 0) {
+    env <- environment_of(expr) ## the environment of the function or formula
     eenv <- emptyenv()
     genv <- globalenv()
     where <- attr(globals, "where", exact = TRUE)
@@ -153,12 +156,12 @@ globalsOf <- function(expr, envir = parent.frame(), ...,
     if (length(where) != length(globals)) globals <- globals[names(where)]
   }
 
-  ## 3. Among globals that are closures (functions) and that exist outside
-  ##    of namespaces ("packages"), check for additional globals?
+  ## 3. Among globals that are closures (functions) or formulas and that exist
+  ##    outside of namespaces ("packages"), check for additional globals?
   if (recursive) {
     if (debug) mdebug_push("recursive scan of preliminary globals ...")
 
-    ## Don't enter functions in namespaces / packages
+    ## Don't enter functions or formulas in namespaces / packages
     where <- attr(globals, "where", exact = TRUE)
     stop_if_not(length(where) == length(globals))
     where <- vapply(where, FUN = envname, FUN.VALUE = NA_character_,
@@ -167,13 +170,14 @@ globalsOf <- function(expr, envir = parent.frame(), ...,
 
     if (debug) mdebugf("subset of globals to be scanned (not in loaded namespaces): [%d] %s", length(globals_t), hpaste(sQuote(names(globals_t)))) #nolint
 
-    ## Enter only functions
+    ## Enter only functions and formulas
     ## NOTE: This excludes functions "not found", but also primitives
     ##       not dropped above.
+    is_scannable <- function(global) {
+      typeof(global) == "closure" || is_formula(global)
+    }
     keep <- vapply(globals_t, USE.NAMES = FALSE, FUN.VALUE = NA,
-      FUN = function(global) {
-        typeof(global) == "closure"
-      }
+      FUN = is_scannable
     )
     globals_t <- globals_t[keep]
 
@@ -190,26 +194,35 @@ globalsOf <- function(expr, envir = parent.frame(), ...,
       for (gg in seq_along(globals_t)) {
         if (debug) mdebugf("+ scanning global #%d (%s) ...",
                            gg, sQuote(names_t[[gg]]))
-        fcn <- globals_t[[gg]]
+        obj <- globals_t[[gg]]
 
-        ## Is function 'fcn' among the already identified globals?
-        already_scanned <- any(vapply(skip, FUN = identical, fcn, FUN.VALUE = NA, USE.NAMES = FALSE))
+        ## Is object 'obj' among the already identified globals?
+        already_scanned <- any(vapply(skip, FUN = identical, obj, FUN.VALUE = NA, USE.NAMES = FALSE))
         if (already_scanned) next;
 
-        env <- environment(fcn) ## was 'env <- envir' in globals 0.8.0.
+        env <- environment_of(obj) ## was 'env <- envir' in globals 0.8.0.
 
-        globals_gg <- globalsOf(fcn, envir = env, ..., method = method,
+        is_formula_gg <- is_formula(obj)
+        ## Formula terms often name columns in a data frame rather than
+        ## objects in the formula's environment, so do not fail on missing
+        ## symbols when recursively scanning formulas.
+        mustExist_gg <- if (is_formula_gg) FALSE else mustExist
+
+        globals_gg <- globalsOf(obj, envir = env, ..., method = method,
                                 tweak = tweak,
                                 locals = locals,
                                 substitute = FALSE,
-                                mustExist = mustExist, unlist = unlist,
+                                mustExist = mustExist_gg, unlist = unlist,
                                 recursive = recursive,
                                 skip = skip_t,
                                 ignore = ignore)
+        if (is_formula_gg && mustExist && length(globals_gg) > 0L) {
+          globals_gg <- cleanup(globals_gg, drop = "missing")
+        }
         if (length(globals_gg) > 0) {
           globals <- c(globals, globals_gg)
 
-          skip_gg <- globals_gg[vapply(globals_gg, FUN = typeof, FUN.VALUE = NA_character_, USE.NAMES = FALSE) == "closure"]
+          skip_gg <- globals_gg[vapply(globals_gg, FUN = is_scannable, FUN.VALUE = NA, USE.NAMES = FALSE)]
           skip_t <- c(skip_t, skip_gg)
         }
       }

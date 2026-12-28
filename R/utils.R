@@ -1,6 +1,12 @@
 as_function <- function(expr, envir = parent.frame(), enclos = baseenv(), ...) {
   fun_expr <- substitute(function() x, list(x = expr))
-  eval(fun_expr, envir = envir, enclos = enclos, ...)
+  if (is.environment(envir)) {
+    fun <- eval(fun_expr, envir = baseenv(), ...)
+    environment(fun) <- envir
+    fun
+  } else {
+    eval(fun_expr, envir = envir, enclos = enclos, ...)
+  }
 }
 
 # Although the set of "base" packages rarely changes, it has happened
