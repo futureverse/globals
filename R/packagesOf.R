@@ -51,6 +51,8 @@ packagesOf.Globals <- function(globals, ...) {
     ## class in the 'package' attribute of the 'class' attribute.
     ## S7 objects inherit from "S7_object" and encode the defining
     ## package(s) as "<pkg>::<Class>" prefixes in their class vector.
+    ## R6 objects are environments that inherit from "R6" and hold an
+    ## enclosing environment that leads to the defining package.
     if (is.object(obj)) {
       cls <- oldClass(obj)
       class_pkg <- attr(cls, "package", exact = TRUE)
@@ -67,6 +69,9 @@ packagesOf.Globals <- function(globals, ...) {
           s7_pkgs <- s7_pkgs[nzchar(s7_pkgs)]
         }
         extra_pkgs <- c(extra_pkgs, "S7", s7_pkgs)
+      }
+      if (is.environment(obj) && inherits(obj, "R6")) {
+        extra_pkgs <- c(extra_pkgs, "R6", packages_of_r6(obj))
       }
     }
   }
@@ -90,3 +95,19 @@ packagesOf.Globals <- function(globals, ...) {
   pkgs
 } # packagesOf()
 
+
+## Identify the packages defining the class, and any superclasses, of an R6
+## object. An R6 object has an enclosing environment '.__enclos_env__', from
+## which the top-level environment is the namespace of the package defining
+## the class. If the class inherits from another R6 class, then the enclosing
+## environment has a 'super' environment, which is structured the same way.
+packages_of_r6 <- function(obj) {
+  pkgs <- character(0L)
+  while (is.environment(obj)) {
+    enclos <- .subset2(obj, ".__enclos_env__")
+    if (!is.environment(enclos)) break
+    pkgs <- c(pkgs, environmentName(topenv(enclos)))
+    obj <- .subset2(enclos, "super")
+  }
+  pkgs
+} # packages_of_r6()

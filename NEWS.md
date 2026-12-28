@@ -1,6 +1,9 @@
 # Version (development version)
 
- * ...
+## New Features
+
+ * `packagesOf()` now also identifies the package(s) of R6 objects,
+   including the packages of any R6 superclasses.
 
 
 # Version 0.21.0 [2026-12-16]
